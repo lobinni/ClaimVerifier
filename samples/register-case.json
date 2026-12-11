@@ -1,0 +1,9 @@
+{
+  "caseId": "REPLACE_ME-unique-lower-case-id",
+  "claim": "REPLACE_ME with one falsifiable sentence of sixteen characters or more",
+  "sources": [
+    "REPLACE_ME-https-official-page-one.example.com/path",
+    "REPLACE_ME-https-official-page-two.example.com/path"
+  ],
+  "notes": "Replace every REPLACE_ME value before sending. Remove any source you do not need; one to five are accepted. This file is a placeholder, not deployment data."
+}

@@ -1,0 +1,5 @@
+{
+  "caseId": "REPLACE_ME-case-id-to-revoke",
+  "note": "REPLACE_ME with a short reason, for example: scratch test run",
+  "notes": "Revocation is owner-only and is recorded on both the case and its verdict. This file is a placeholder, not deployment data."
+}

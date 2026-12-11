@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stock: #f4f1ea;
+  --color-stock-deep: #eae5d8;
+  --color-panel: #fbfaf6;
+  --color-ink: #14140f;
+  --color-ink-soft: #5c5a4e;
+  --color-ink-faint: #63604f;
+  --color-rule: #ded8c8;
+  --color-rule-strong: #c3bba4;
+  --color-verify: #1f5f43;
+  --color-verify-deep: #123a2a;
+  --color-verify-wash: #e7ede9;
+  --color-stamp: #b4341f;
+  --color-stamp-wash: #f7e7e2;
+  --color-caution: #8a6a1f;
+  --color-caution-wash: #f4ecd8;
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-stock);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1;
+  }
+
+  ::selection {
+    background: var(--color-verify);
+    color: var(--color-stock);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-verify);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-variation-settings: "opsz" 120, "SOFT" 0, "WONK" 1;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Tracked small-caps field label, as printed on a certificate form. */
+  .field-label {
+    font-size: 0.7rem;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  .field-label-dark {
+    color: color-mix(in srgb, var(--color-stock) 68%, var(--color-verify));
+  }
+
+  /* Thick/thin double rule used to divide sections. */
+  .rule-double {
+    border-top: 3px solid var(--color-ink);
+    border-bottom: 1px solid var(--color-ink);
+    height: 5px;
+  }
+
+  .rule-hair {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .paper {
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-rule);
+    box-shadow:
+      0 1px 0 rgba(20, 20, 15, 0.03),
+      0 26px 46px -34px rgba(20, 20, 15, 0.55);
+  }
+
+  /* Letterpress-ish raised panel used for the certificate body. */
+  .certificate {
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-rule-strong);
+    box-shadow:
+      inset 0 0 0 1px rgba(251, 250, 246, 0.9),
+      0 30px 60px -44px rgba(20, 20, 15, 0.7);
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-rule-strong);
+    transition: text-decoration-color 160ms ease-out, color 160ms ease-out;
+  }
+
+  .link-underline:hover {
+    text-decoration-color: var(--color-verify);
+    color: var(--color-verify);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "defaultNetwork": "studionet",
+  "networks": {
+    "studionet": {
+      "label": "GenLayer Studionet",
+      "chainId": 61999,
+      "explorer": "https://explorer-studio.genlayer.com",
+      "contracts": {
+        "claimVerifier": {
+          "address": "0x0F6F42A84d8D52b5dF7397a20E3f5b7717A524C1",
+          "status": "deployed",
+          "deployedAt": "2026-12-11",
+          "deployTx": null,
+          "registeredBy": null,
+          "notes": "Published Studionet deployment. Readers resolve this entry unless an environment override is set."
+        }
+      }
+    },
+    "studio-devnet": {
+      "label": "GenLayer Studio Devnet",
+      "chainId": null,
+      "explorer": "https://explorer-studio.genlayer.com",
+      "contracts": {
+        "claimVerifier": {
+          "address": null,
+          "status": "not-deployed",
+          "deployedAt": null,
+          "deployTx": null,
+          "registeredBy": null,
+          "notes": "Preview network. Use it to qualify a release before Studionet."
+        }
+      }
+    },
+    "localnet": {
+      "label": "GenLayer Localnet",
+      "chainId": null,
+      "explorer": "http://127.0.0.1:4000",
+      "contracts": {
+        "claimVerifier": {
+          "address": null,
+          "status": "not-deployed",
+          "deployedAt": null,
+          "deployTx": null,
+          "registeredBy": null,
+          "notes": "Local simulator. Address is replaced on every reset."
+        }
+      }
+    }
+  }
+}
